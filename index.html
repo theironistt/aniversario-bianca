@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Final Girl's profile • Letterboxd (00:01)</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter (UI) & Newsreader (Editorial Serif, Letterboxd style) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            lb: {
+              bg: '#14181C',
+              card: '#1D232A',
+              elevated: '#2C3440',
+              border: '#2C3440',
+              divider: '#445566',
+              text: '#D8E0E8',
+              meta: '#99AABB',
+              muted: '#667788',
+              green: '#00E054',
+              greenHover: '#00C84A',
+              orange: '#FF8000',
+              blue: '#40BCF4',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Base Letterboxd styling */
+    body {
+      background-color: #14181C;
+      color: #D8E0E8;
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Section Headers (Letterboxd uppercase tracked with bottom border) */
+    .lb-section-header {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #99AABB;
+      border-bottom: 1px solid #445566;
+      padding-bottom: 0.45rem;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Poster Hover Effect (iconic 2px green border) */
+    .lb-poster {
+      position: relative;
+      aspect-ratio: 2 / 3;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.15s ease;
+      cursor: pointer;
+      background-color: #1D232A;
+    }
+
+    .lb-poster::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 2.5px solid transparent;
+      border-radius: 4px;
+      pointer-events: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .lb-poster:hover::after {
+      border-color: #00E054;
+    }
+
+    .lb-poster:hover {
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+      transform: translateY(-2px);
+    }
+
+    /* Patron atmospheric backdrop */
+    .patron-backdrop {
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(120, 20, 35, 0.35) 0%, rgba(20, 24, 28, 0.75) 55%, #14181C 100%),
+        radial-gradient(circle at 20% 30%, rgba(64, 188, 244, 0.09), transparent 45%),
+        radial-gradient(circle at 80% 20%, rgba(0, 224, 84, 0.08), transparent 45%),
+        #14181C;
+    }
+
+    /* Subtle film grain overlay for posters */
+    .film-grain {
+      background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 0);
+      background-size: 12px 12px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #14181C;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2C3440;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #445566;
+    }
+
+    /* Celebration floating particles */
+    @keyframes floatUpFade {
+      0% {
+        transform: translateY(0) scale(0.8) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-160px) scale(1.25) rotate(18deg);
+        opacity: 0;
+      }
+    }
+
+    .lb-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      animation: floatUpFade 1.8s ease-out forwards;
+    }
+
+    /* Nav active tab */
+    .nav-tab {
+      position: relative;
+      color: #99AABB;
+      transition: color 0.15s ease;
+    }
+    .nav-tab:hover {
+      color: #FFFFFF;
+    }
+    .nav-tab.active {
+      color: #FFFFFF;
+    }
+    .nav-tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: -14px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background-color: #00E054;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-lb-green/30 selection:text-white">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-lb-bg/95 backdrop-blur-md border-b border-lb-border">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <!-- Brand Logo (Iconic 3 Dots + LETTERBOXD + 00:01) -->
+      <button onclick="switchTab('perfil')" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="flex items-center -space-x-1">
+          <span class="w-3.5 h-3.5 rounded-full bg-lb-orange inline-block ring-2 ring-lb-bg"></span>
+          <span class="w-3.5 h-3.5 rounded-full bg-lb-green inline-block ring-2 ring-lb-bg"></span>
+          <span class="w-3.5 h-3.5 rounded-full bg-lb-blue inline-block ring-2 ring-lb-bg"></span>
+        </div>
+        <span class="font-extrabold tracking-tight text-white text-lg leading-none">LETTERBOXD</span>
+        <span class="text-[10px] font-bold tracking-wider uppercase px-1.5 py-0.5 rounded bg-lb-elevated text-lb-green border border-lb-divider/60">
+          00:01
+        </span>
+      </button>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-6 text-xs font-bold tracking-wider uppercase">
+        <button onclick="switchTab('perfil')" data-tab="perfil" class="nav-tab active py-1">Perfil</button>
+        <button onclick="switchTab('filmografia')" data-tab="filmografia" class="nav-tab py-1">Filmografia</button>
+        <button onclick="switchTab('listas')" data-tab="listas" class="nav-tab py-1">Listas</button>
+        <button onclick="switchTab('diario')" data-tab="diario" class="nav-tab py-1">Diário</button>
+      </nav>
+
+      <!-- Primary CTA: + LOG 00:01 -->
+      <button
+        onclick="openLogModal()"
+        class="bg-lb-green hover:bg-lb-greenHover text-[#0B120D] font-extrabold text-xs tracking-wider uppercase px-3.5 py-2 rounded transition-all shadow-lg shadow-lb-green/10 flex items-center gap-1.5 active:scale-95"
+      >
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+        </svg>
+        <span>LOG 00:01</span>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Bar -->
+    <div class="md:hidden border-t border-lb-border/70 bg-lb-card/70 px-4 py-2 flex justify-around text-[11px] font-bold tracking-wider uppercase">
+      <button onclick="switchTab('perfil')" data-tab-mobile="perfil" class="text-lb-green">Perfil</button>
+      <button onclick="switchTab('filmografia')" data-tab-mobile="filmografia" class="text-lb-meta">Filmografia</button>
+      <button onclick="switchTab('listas')" data-tab-mobile="listas" class="text-lb-meta">Listas</button>
+      <button onclick="switchTab('diario')" data-tab-mobile="diario" class="text-lb-meta">Diário</button>
+    </div>
+  </header>
+
+  <!-- ==================== PATRON PROFILE HEADER ==================== -->
+  <section class="patron-backdrop border-b border-lb-border/60">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-7">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <!-- Left: Avatar + Identity -->
+        <div class="flex items-start sm:items-center gap-4 sm:gap-5">
+           <!-- Noir Cinema Avatar -->
+          <div class="relative shrink-0">
+            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full border-2 border-lb-divider/80 shadow-2xl overflow-hidden">
+              <img src="imgs/perfil.png" alt="Final Girl" class="w-full h-full object-cover">
+            </div>
+            <span title="Edição Especial de Aniversário" class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-lb-bg border border-lb-divider flex items-center justify-center text-xs text-lb-orange shadow">
+              ★
+            </span>
+          </div>
+
+          <!-- Name, Badge, Bio -->
+          <div class="space-y-2 max-w-xl">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight font-serif">Final Girl</h1>
+              <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-lb-blue/15 text-lb-blue border border-lb-blue/30">
+                PATRON
+              </span>
+              <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-lb-orange/15 text-lb-orange border border-lb-orange/30">
+                EDIÇÃO DE ANIVERSÁRIO
+              </span>
+            </div>
+            <p class="text-sm text-lb-text/90 leading-relaxed">
+              Crítica de slasher, sommelier de meia garrafa de vinho, fotógrafa oficial de galhinhos minúsculos. Proibido presentes românticos e clichês no aniversário.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-0.5 text-xs text-lb-meta">
+              <span class="flex items-center gap-1">
+                <svg class="w-3.5 h-3.5 text-lb-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /></svg>
+                Longe (por enquanto)
+              </span>
+              <span class="text-lb-divider">•</span>
+              <button onclick="openLogModal()" class="text-lb-blue hover:underline font-medium">
+                Ler entrada de 00:01 →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Letterboxd Stats Bar -->
+        <div class="grid grid-cols-4 md:flex items-center border-t md:border-t-0 border-lb-border pt-4 md:pt-0 text-center">
+          <div class="px-2 sm:px-4">
+            <div class="text-xl sm:text-2xl font-bold text-white font-serif">5.0</div>
+            <div class="text-[10px] font-semibold tracking-wider uppercase text-lb-meta mt-0.5">Nota Média</div>
+          </div>
+          <div class="px-2 sm:px-4 border-l border-lb-border">
+            <div class="text-xl sm:text-2xl font-bold text-white font-serif">∞</div>
+            <div class="text-[10px] font-semibold tracking-wider uppercase text-lb-meta mt-0.5">Rewatches</div>
+          </div>
+          <div class="px-2 sm:px-4 border-l border-lb-border">
+            <div class="text-xl sm:text-2xl font-bold text-lb-green font-serif">0</div>
+            <div class="text-[10px] font-semibold tracking-wider uppercase text-lb-meta mt-0.5">Sinais de Velhice</div>
+          </div>
+          <div class="px-2 sm:px-4 border-l border-lb-border">
+            <div class="text-xl sm:text-2xl font-bold text-lb-orange font-serif">1</div>
+            <div class="text-[10px] font-semibold tracking-wider uppercase text-lb-meta mt-0.5">Final Girl</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8">
+
+    <!-- ========== TAB 1: PERFIL ========== -->
+    <div id="tab-perfil" class="tab-content space-y-10">
+
+      <!-- FAVORITE FILMS (4-column grid) -->
+      <section>
+        <div class="lb-section-header">
+          <span>FAVORITE FILMS</span>
+          <button onclick="switchTab('filmografia')" class="text-[11px] font-medium text-lb-muted hover:text-lb-blue transition-colors normal-case tracking-normal">
+            Ver filmografia completa →
+          </button>
+        </div>
+        <div id="favorites-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- TWO-COLUMN CLASSIC LETTERBOXD LAYOUT -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+        <!-- LEFT COLUMN (Main: Recent Reviews & Featured Lists) -->
+        <div class="lg:col-span-2 space-y-10">
+
+          <!-- RECENT REVIEWS -->
+          <section>
+            <div class="lb-section-header">
+              <span>RECENT REVIEWS</span>
+              <span class="text-[11px] text-lb-muted font-normal normal-case tracking-normal">3 críticas</span>
+            </div>
+
+            <div class="divide-y divide-lb-border/80">
+              <!-- Review 1 (Pinned / Featured 00:01) -->
+              <article class="py-5 first:pt-1 flex gap-4">
+                <div onclick="openLogModal()" class="w-16 sm:w-20 shrink-0 lb-poster self-start">
+                  <!-- Mini Poster Art -->
+                  <div class="w-full h-full bg-gradient-to-b from-[#2A0E17] via-[#171C22] to-[#0D1014] p-2 flex flex-col justify-between">
+                    <span class="text-[7px] uppercase tracking-widest text-lb-orange font-bold">00:01</span>
+                    <div>
+                      <div class="font-serif font-bold text-white text-xs leading-tight">FELIZ ANIVERSÁRIO</div>
+                      <div class="text-[7px] text-lb-green mt-0.5">★★★★★</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex flex-wrap items-baseline gap-2">
+                    <h3 onclick="openLogModal()" class="font-serif text-lg sm:text-xl font-bold text-white hover:text-lb-blue cursor-pointer transition-colors">
+                      FELIZ ANIVERSÁRIO (00:01)
+                    </h3>
+                    <span class="text-xs text-lb-muted">Hoje</span>
+                    <span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-lb-green/15 text-lb-green">Fixado</span>
+                  </div>
+
+                  <div class="flex items-center gap-2 mt-1 text-sm">
+                    <span class="text-lb-green tracking-tighter">★★★★★</span>
+                    <span class="text-lb-orange">♥</span>
+                    <span class="text-xs text-lb-muted">Assistido à 00:01</span>
+                  </div>
+
+                  <p class="mt-2.5 text-sm text-lb-text leading-relaxed">
+                    dia 04 de dezembro de 2026.
+                    eu sei que você diz que não é muito apegada às coisas de aniversários e você vive falando "não precisa" quando eu quero fazer coisas piegas nesses dias... ainda mais agora, com a gente longe e nessa nossa dinâmica meio torta que ninguém sabe exatamente como explicar (nem a gente). mas sendo completamente sincero? eu não conseguiria deixar passar em branco. nunca consegui, e claramente não ia ser hoje que eu ia conseguir ser normal e racional quando o assunto é você.
+
+                  </p>
+
+                  <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
+                    <button onclick="openLogModal()" class="text-xs font-bold text-lb-blue hover:text-white transition-colors uppercase tracking-wider">
+                      Ler crítica completa →
+                    </button>
+                    <button onclick="toggleReviewLike(this, 'rev1')" class="like-btn flex items-center gap-1.5 text-xs font-semibold text-lb-meta hover:text-lb-orange transition-colors" data-liked="true" data-count="1">
+                      <span class="heart-icon text-lb-orange text-sm">♥</span>
+                      <span class="like-label">Curtido</span>
+                      <span class="like-count text-lb-muted">(1)</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Review 2 -->
+              <article class="py-5 flex gap-4">
+                <div onclick="openFilmModal('final-girl')" class="w-16 sm:w-20 shrink-0 lb-poster self-start">
+                  <div class="w-full h-full bg-gradient-to-br from-[#3D0B14] to-[#111519] p-2 flex flex-col justify-between">
+                    <span class="text-[7px] uppercase tracking-widest text-lb-meta">CULT</span>
+                    <div class="font-serif font-bold text-white text-xs leading-tight">A FINAL GIRL</div>
+                  </div>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex flex-wrap items-baseline gap-2">
+                    <h3 onclick="openFilmModal('final-girl')" class="font-serif text-lg sm:text-xl font-bold text-white hover:text-lb-blue cursor-pointer transition-colors">
+                      Envelhecendo Igual Vinho
+                    </h3>
+                    <span class="text-xs text-lb-muted">Edição Especial</span>
+                  </div>
+                  <div class="flex items-center gap-2 mt-1 text-sm">
+                    <span class="text-lb-green tracking-tighter">★★★★★</span>
+                    <span class="text-lb-orange">♥</span>
+                  </div>
+                  <p class="mt-2.5 text-sm text-lb-text leading-relaxed">
+                    A protagonista insiste que está ficando velha enquanto entrega a melhor temporada até agora. Zero furos de roteiro. Quem discordar não entende de cinema.
+                  </p>
+                  <div class="mt-3 flex justify-end">
+                    <button onclick="toggleReviewLike(this, 'rev2')" class="like-btn flex items-center gap-1.5 text-xs font-semibold text-lb-meta hover:text-lb-orange transition-colors" data-liked="false" data-count="12">
+                      <span class="heart-icon text-lb-muted text-sm">♥</span>
+                      <span class="like-label">Curtir</span>
+                      <span class="like-count text-lb-muted">(12)</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Review 3 -->
+              <article class="py-5 flex gap-4">
+                <div onclick="openFilmModal('sem-rotulo')" class="w-16 sm:w-20 shrink-0 lb-poster self-start">
+                  <div class="w-full h-full bg-gradient-to-br from-[#192836] to-[#0D1115] p-2 flex flex-col justify-between">
+                    <span class="text-[7px] uppercase tracking-widest text-lb-blue">SLASHER</span>
+                    <div class="font-serif font-bold text-white text-xs leading-tight">PIPOCA & GORE</div>
+                  </div>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex flex-wrap items-baseline gap-2">
+                    <h3 onclick="openFilmModal('sem-rotulo')" class="font-serif text-lg sm:text-xl font-bold text-white hover:text-lb-blue cursor-pointer transition-colors">
+                      Sessão Pipoca &amp; Gore
+                    </h3>
+                    <span class="text-xs text-lb-muted">Rewatch</span>
+                  </div>
+                  <div class="flex items-center gap-2 mt-1 text-sm">
+                    <span class="text-lb-green tracking-tighter">★★★★★</span>
+                    <span class="text-lb-orange">♥</span>
+                  </div>
+                  <p class="mt-2.5 text-sm text-lb-text leading-relaxed">
+                    Sentou 1cm mais longe no sofá, perdeu meia estrela. Voltou pro braço pra assistir slasher falando "delícia" nas cenas de sangue, recuperou na hora.
+                  </p>
+                  <div class="mt-3 flex justify-end">
+                    <button onclick="toggleReviewLike(this, 'rev3')" class="like-btn flex items-center gap-1.5 text-xs font-semibold text-lb-meta hover:text-lb-orange transition-colors" data-liked="false" data-count="8">
+                      <span class="heart-icon text-lb-muted text-sm">♥</span>
+                      <span class="like-label">Curtir</span>
+                      <span class="like-count text-lb-muted">(8)</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- LISTAS EM DESTAQUE -->
+          <section>
+            <div class="lb-section-header">
+              <span>LISTAS EM DESTAQUE</span>
+              <button onclick="switchTab('listas')" class="text-[11px] font-medium text-lb-muted hover:text-lb-blue transition-colors normal-case tracking-normal">
+                Ver todas →
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <!-- List 1 -->
+              <div onclick="openListModal('nao-velha')" class="group cursor-pointer bg-lb-card/60 hover:bg-lb-card border border-lb-border rounded-md p-4 transition-all">
+                <!-- Overlapping mini-posters preview -->
+                <div class="flex items-center -space-x-4 mb-3">
+                  <div class="w-12 h-16 rounded bg-gradient-to-br from-[#4A0E1C] to-[#14181C] border border-lb-divider/80 shadow-md z-30 flex items-end p-1 text-[7px] font-serif text-white font-bold">01</div>
+                  <div class="w-12 h-16 rounded bg-gradient-to-br from-[#143025] to-[#14181C] border border-lb-divider/80 shadow-md z-20 flex items-end p-1 text-[7px] font-serif text-white font-bold">02</div>
+                  <div class="w-12 h-16 rounded bg-gradient-to-br from-[#1B2B40] to-[#14181C] border border-lb-divider/80 shadow-md z-10 flex items-end p-1 text-[7px] font-serif text-white font-bold">03</div>
+                  <div class="w-12 h-16 rounded bg-gradient-to-br from-[#3A2714] to-[#14181C] border border-lb-divider/80 shadow-md z-0 flex items-end p-1 text-[7px] font-serif text-white font-bold">04</div>
+                </div>
+                <h4 class="font-serif font-bold text-base text-white group-hover:text-lb-blue transition-colors">
+                  Motivos pelos quais você NÃO está ficando velha
+                </h4>
+                <p class="text-xs text-lb-meta mt-1">5 itens • Curadoria anti-crise existencial</p>
+              </div>
+
+              <!-- List 2 -->
+              <div onclick="openListModal('watchlist')" class="group cursor-pointer bg-lb-card/60 hover:bg-lb-card border border-lb-border rounded-md p-4 transition-all">
+                <div class="flex items-center -space-x-4 mb-3">
+                  <div class="w-12 h-16 rounded bg-gradient-to-br from-[#102E38] to-[#14181C] border border-lb-divider/80 shadow-md z-30 flex items-end p-1 text-[7px] font-serif text-lb-blue font-bold">W1</div>
+                  <div class="w-12 h-16 rounded bg-gradient-to-br from-[#2B1B3D] to-[#14181C] border border-lb-divider/80 shadow-md z-20 flex items-end p-1 text-[7px] font-serif text-white font-bold">W2</div>
+                  <div class="w-12 h-16 rounded bg-gradient-to-br from-[#3D1D14] to-[#14181C] border border-lb-divider/80 shadow-md z-10 flex items-end p-1 text-[7px] font-serif text-white font-bold">W3</div>
+                  <div class="w-12 h-16 rounded bg-gradient-to-br from-[#1F3322] to-[#14181C] border border-lb-divider/80 shadow-md z-0 flex items-end p-1 text-[7px] font-serif text-lb-green font-bold">W4</div>
+                </div>
+                <h4 class="font-serif font-bold text-base text-white group-hover:text-lb-blue transition-colors">
+                  Watchlist: Próximos Capítulos
+                </h4>
+                <p class="text-xs text-lb-meta mt-1">5 itens • Museus, filmes trash e viagens</p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- RIGHT COLUMN (Sidebar: Ratings Histogram + Activity) -->
+        <aside class="space-y-8">
+
+          <!-- RATINGS HISTOGRAM -->
+          <section>
+            <div class="lb-section-header">
+              <span>RATINGS</span>
+              <span class="text-[11px] text-lb-muted font-normal normal-case tracking-normal">100% ★★★★★</span>
+            </div>
+
+            <div class="bg-lb-card/50 border border-lb-border rounded-md p-4">
+              <div class="flex items-end justify-between gap-1 h-24 pt-2 relative" id="ratings-histogram">
+                <!-- 9 empty/tiny bars (0.5 to 4.5) -->
+                <div class="flex-1 bg-lb-elevated/70 rounded-t-sm h-[4%] hover:bg-lb-divider transition-colors" title="½★ — 0%"></div>
+                <div class="flex-1 bg-lb-elevated/70 rounded-t-sm h-[4%] hover:bg-lb-divider transition-colors" title="★ — 0%"></div>
+                <div class="flex-1 bg-lb-elevated/70 rounded-t-sm h-[4%] hover:bg-lb-divider transition-colors" title="1½★ — 0%"></div>
+                <div class="flex-1 bg-lb-elevated/70 rounded-t-sm h-[4%] hover:bg-lb-divider transition-colors" title="★★ — 0%"></div>
+                <div class="flex-1 bg-lb-elevated/70 rounded-t-sm h-[4%] hover:bg-lb-divider transition-colors" title="2½★ — 0%"></div>
+                <div class="flex-1 bg-lb-elevated/70 rounded-t-sm h-[4%] hover:bg-lb-divider transition-colors" title="★★★ — 0%"></div>
+                <div class="flex-1 bg-lb-elevated/70 rounded-t-sm h-[4%] hover:bg-lb-divider transition-colors" title="3½★ — 0%"></div>
+                <div class="flex-1 bg-lb-elevated/70 rounded-t-sm h-[4%] hover:bg-lb-divider transition-colors" title="★★★★ — 0%"></div>
+                <div class="flex-1 bg-lb-elevated/70 rounded-t-sm h-[4%] hover:bg-lb-divider transition-colors" title="4½★ — 0%"></div>
+                <!-- 5-star bar (100% tall) -->
+                <div class="flex-1 bg-lb-green rounded-t-sm h-full relative group cursor-pointer shadow-lg shadow-lb-green/20">
+                  <div class="opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity absolute -top-9 right-0 whitespace-nowrap bg-[#0B0E11] text-white text-[11px] font-semibold px-2.5 py-1 rounded border border-lb-divider shadow-xl z-20">
+                    100% — Clássico Cult Certificado
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between mt-2 text-[11px] text-lb-green font-semibold">
+                <span>★</span>
+                <span>★★★★★</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- ACTIVITY FEED -->
+          <section>
+            <div class="lb-section-header">
+              <span>ACTIVITY</span>
+            </div>
+            <ul class="space-y-3 text-xs text-lb-meta">
+              <li class="flex items-start gap-2.5 pb-3 border-b border-lb-border/60">
+                <span class="text-lb-orange mt-0.5">♥</span>
+                <div>
+                  <span class="text-white font-semibold">Você</span> curtiu a crítica de <button onclick="openLogModal()" class="text-lb-blue hover:underline font-medium">00:01</button>
+                  <div class="text-[11px] text-lb-muted mt-0.5">há 1 min</div>
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5 pb-3 border-b border-lb-border/60">
+                <span class="text-lb-blue mt-0.5">◷</span>
+                <div>
+                  Adicionou <button onclick="openListModal('watchlist')" class="text-white hover:text-lb-blue font-medium">'Próxima Viagem'</button> à Watchlist
+                  <div class="text-[11px] text-lb-muted mt-0.5">hoje</div>
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5 pb-3 border-b border-lb-border/60">
+                <span class="text-lb-muted mt-0.5">✕</span>
+                <div>
+                  Marcou <span class="text-white font-medium">'Clichês de Aniversário'</span> como Não Assistido
+                  <div class="text-[11px] text-lb-muted mt-0.5">sempre</div>
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-lb-green mt-0.5">★</span>
+                <div>
+                  Avaliou <span class="text-white font-medium">'Olhos de Macaquinho'</span> com <span class="text-lb-green">★★★★★</span>
+                  <div class="text-[11px] text-lb-muted mt-0.5">eterno</div>
+                </div>
+              </li>
+            </ul>
+          </section>
+
+        </aside>
+      </div>
+    </div>
+
+    <!-- ========== TAB 2: FILMOGRAFIA ========== -->
+    <div id="tab-filmografia" class="tab-content hidden space-y-6">
+      <div class="lb-section-header">
+        <span>FILMOGRAFIA COMPLETA (6 TÍTULOS)</span>
+        <span class="text-[11px] text-lb-muted font-normal normal-case tracking-normal">Clique em qualquer pôster para detalhes</span>
+      </div>
+      <div id="filmography-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 sm:gap-5">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- ========== TAB 3: LISTAS ========== -->
+    <div id="tab-listas" class="tab-content hidden space-y-6">
+      <div class="lb-section-header">
+        <span>LISTAS CURADAS</span>
+        <span class="text-[11px] text-lb-muted font-normal normal-case tracking-normal">2 listas oficiais</span>
+      </div>
+      <div id="lists-full-view" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- ========== TAB 4: DIÁRIO ========== -->
+    <div id="tab-diario" class="tab-content hidden space-y-6">
+      <div class="lb-section-header">
+        <span>DIÁRIO</span>
+        <span class="text-[11px] text-lb-muted font-normal normal-case tracking-normal">Registro cronológico</span>
+      </div>
+
+      <div class="bg-lb-card/40 border border-lb-border rounded-md overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-lb-border text-[11px] uppercase tracking-wider text-lb-muted">
+              <th class="py-3 px-4 font-semibold">Mês / Dia</th>
+              <th class="py-3 px-4 font-semibold">Filme</th>
+              <th class="py-3 px-4 font-semibold">Nota</th>
+              <th class="py-3 px-4 font-semibold text-center">Like</th>
+              <th class="py-3 px-4 font-semibold text-center">Rewatch</th>
+            </tr>
+          </thead>
+          <tbody id="diary-table-body" class="divide-y divide-lb-border/60">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-lb-border/70 bg-lb-card/40 mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-lb-muted">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-lb-orange"></span>
+        <span class="w-2 h-2 rounded-full bg-lb-green"></span>
+        <span class="w-2 h-2 rounded-full bg-lb-blue"></span>
+        <span>Mini-Letterboxd • Edição Especial 00:01</span>
+      </div>
+      <div>Feito sem clichês de papelaria. Todos os direitos reservados à Final Girl.</div>
+    </div>
+  </footer>
+
+  <!-- ==================== FILM DETAIL MODAL ==================== -->
+  <div id="film-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-lb-card border border-lb-divider/70 rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative">
+      <button onclick="closeModal('film-modal')" class="absolute top-3.5 right-3.5 text-lb-meta hover:text-white p-1.5 rounded-full hover:bg-lb-elevated transition-colors" aria-label="Fechar">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+      <div id="film-modal-body" class="p-6"></div>
+    </div>
+  </div>
+
+  <!-- ==================== LIST DETAIL MODAL ==================== -->
+  <div id="list-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-lb-card border border-lb-divider/70 rounded-lg max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative">
+      <button onclick="closeModal('list-modal')" class="absolute top-3.5 right-3.5 text-lb-meta hover:text-white p-1.5 rounded-full hover:bg-lb-elevated transition-colors" aria-label="Fechar">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+      <div id="list-modal-body" class="p-6"></div>
+    </div>
+  </div>
+
+  <!-- ==================== + LOG 00:01 BIRTHDAY LETTER MODAL ==================== -->
+  <div id="log-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-black/85 backdrop-blur-sm">
+    <div class="bg-lb-card border border-lb-divider rounded-lg max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl relative">
+      <!-- Top Bar (Letterboxd "I watched..." style) -->
+      <div class="sticky top-0 z-10 bg-lb-elevated border-b border-lb-divider/80 px-5 py-3.5 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-lb-meta">I watched...</span>
+          <span class="text-xs font-semibold px-2 py-0.5 rounded bg-lb-bg text-lb-green border border-lb-divider/60">Hoje, 00:01</span>
+        </div>
+        <button onclick="closeModal('log-modal')" class="text-lb-meta hover:text-white p-1 rounded hover:bg-lb-bg/50 transition-colors" aria-label="Fechar">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-7 space-y-5">
+        <!-- Entry Header -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-lb-border">
+          <div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white">Feliz Aniversário (00:01)</h2>
+            <div class="flex flex-wrap items-center gap-2 mt-1.5">
+              <span class="text-lb-green text-base tracking-tighter">★★★★★</span>
+              <span class="text-lb-orange text-base">♥</span>
+              <span class="text-xs text-lb-muted">•</span>
+              <span class="text-xs text-lb-meta">Dirigido por: Saudade &amp; Insônia</span>
+            </div>
+          </div>
+          <div id="log-status-badge" class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-lb-bg text-lb-meta border border-lb-border">
+            Aguardando leitura
+          </div>
+        </div>
+
+        <!-- Tags -->
+        <div class="flex flex-wrap gap-1.5 text-[11px]">
+          <span class="px-2 py-0.5 rounded bg-lb-elevated text-lb-meta border border-lb-border">#aniversario</span>
+          <span class="px-2 py-0.5 rounded bg-lb-elevated text-lb-meta border border-lb-border">#00h01</span>
+          <span class="px-2 py-0.5 rounded bg-lb-elevated text-lb-meta border border-lb-border">#final-girl</span>
+          <span class="px-2 py-0.5 rounded bg-lb-elevated text-lb-meta border border-lb-border">#te-amo</span>
+          <span class="px-2 py-0.5 rounded bg-lb-elevated text-lb-meta border border-lb-border">#sem-cliche</span>
+        </div>
+
+        <!-- Full 00:01 Birthday Message -->
+        <div class="space-y-4 text-sm sm:text-[15px] text-lb-text leading-relaxed font-normal">
+          <p>
+            dia 04 de dezembro de 2026.
+            eu sei que você diz que não é muito apegada às coisas de aniversários e você vive falando "não precisa" quando eu quero fazer coisas piegas nesses dias... ainda mais agora, com a gente longe e nessa nossa dinâmica meio torta que ninguém sabe exatamente como explicar (nem a gente). mas sendo completamente sincero? eu não conseguiria deixar passar em branco. nunca consegui, e claramente não ia ser hoje que eu ia conseguir ser normal e racional quando o assunto é você.
+
+          </p>
+          <p>
+            eu sei da sua neura de ficar mais velha e que você queria tomar a substância e fazer um monte de botox, mas deixa eu te falar uma coisa que já repeti muitas outras vezes mas que eu tenho toda a autoridade de quem te observa igual um idiota: você fica cada vez mais linda e absurdamente gostosa e perfeita. sério. se ficar mais velha significar continuar ficando desse jeito: linda pra caralho, inteligente, gostosa e com a capacidade de me deixar completamente maluco por você mesmo a quiilometros de distância, então o tempo só tá fazendo vários favores pra você. não tem nada pra ter medo nisso, meu amor.
+          </p>
+          <p>
+            a gente já passou por muitas coisas juntos e mesmo com a distância e com as coisas que mudaram entre a gente, tem coisas que simplesmente não mudam e nem acho que vão. você continua sendo a pessoa que aparece na minha cabeça no meio de um dia normal quando eu vejo qualquer coisa boba na rua. continua sendo quem eu queria que estivesse aqui do meu lado agora, pra passar o seu dia com você seja fazendo passeios pela cidade, seja dividindo uma coxa de frango, igual você disse. ou só vendo vários filmes, rankeando eles e logando no letterboxd com as suas críticas cults e as minhas baboseiras, como se o resto do mundo não existisse pra gente.
+          </p>
+
+          <p>
+            mas hoje nem é sobre nós dois, é sobre você. você é muito incrível e eu nem falo isso no sentido daqueles clichês, eu realmente acho você foda pra caralho e acho que vc tem um jeito único de existir, uma mistura meio impossível de ser racional pra caramba e muito intimidadora pro resto do mundo, mas completamente desmontável, engraçada e carinhosa quando você tá a vontade. você tem uma cabeça que eu tenho vontade de lamber e ainda tem seu gosto esquisito que só faz tudo em você ficar mais interessante. eu não quero desejar aquelas coisas genéricas de cartão de papelaria, mas eu realmente desejo só coisas boas pra você. quero que consiga ter mais paz na sua cabecinha, com menos cobranças. quero que o seu dia e o seu novo ano seja incrível. que seja leve, que você consiga conquistar tudo que você quer ou que pelo menos esteja cada vez mais perto disso. queria que você pudesse se ver com os meus olhos, porque aí você duvidaria menos de vc. quero que você aproveite muito todas as coisas que você ama e que continue com a risada mais gostosa do planeta.
+          </p>
+          <p>
+            eu te amo muito, muito mesmo. de um jeito meio torto, mesmo de longe, mesmo nesse nosso jeito esquisito, eu continuo te amando pra caralho e sendo um babaca apaixonado por você.
+          </p>
+          <p>
+            obrigado por ainda estar na minha vida e por ainda dividir um pedacin de você comigo e fazer eu me sentir a pessoa mais sortuda do mundo quando vejo uma foto sua e penso em tudo que já vivemos juntos. feliz aniversário, minha princesa. tenta aproveitar o seu dia, nem que seja um pouquinho.
+          </p>
+
+
+          <div class="bg-lb-bg/80 border border-lb-border rounded-md p-4 space-y-2 text-xs sm:text-sm text-lb-meta">
+            <p><strong class="text-lb-green">ps1:</strong> esquece o negócio da idade, você é a mulher mais gostosa que eu já vi na minha vida e quando você tiver 50 vai continuar sendo ainda mais gostosa.</p>
+            <p><strong class="text-lb-orange">ps2:</strong> se você fizer cara feia lendo isso porque achou meloso demais demais, finge que eu só mandei um "parabéns, muitas felicidades"</p>
+            <p><strong class="text-lb-blue">ps3:</strong> tô com saudade, muita.</p>
+          </div>
+        </div>
+
+        <!-- Interactive Confirmation Footer -->
+        <div class="pt-4 border-t border-lb-border flex flex-col sm:flex-row items-center justify-between gap-3">
+          <span class="text-xs text-lb-muted">Nota oficial: ★★★★★ ♥</span>
+          <button
+            id="confirm-log-btn"
+            onclick="confirmBirthdayLog(event)"
+            class="w-full sm:w-auto bg-lb-green hover:bg-lb-greenHover text-[#0B120D] font-extrabold text-xs uppercase tracking-wider px-5 py-2.5 rounded transition-all active:scale-95 shadow-lg shadow-lb-green/15"
+          >
+            Confirmar recebimento (sem revirar os olhos)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // -------------------- DATA --------------------
+    const FILMS = [
+      {
+        id: 'final-girl',
+        title: 'A FINAL GIRL',
+        year: 'Edição Especial',
+        director: 'O Tempo',
+        runtime: '∞ min',
+        genre: 'Cult / Terror Psicológico',
+        favorite: true,
+        synopsis: 'Ela sobrevive a qualquer slasher comendo pipoca com vinagre, menos à ideia de fazer mais um ano de vida. Spoiler: continua envelhecendo igual vinho.',
+        cast: ['Você', 'Eu (o nerd que morre primeiro)', 'Meia Garrafa de Vinho'],
+        tags: ['#final-girl', '#sem-cliche', '#slasher', '#envelhece-igual-vinho'],
+        review: 'Obra-prima absoluta. A protagonista tenta convencer o público de que está ficando velha enquanto entrega a melhor atuação da carreira. 5 estrelas sem pensar duas vezes.',
+        posterStyle: 'from-[#420C18] via-[#1C1217] to-[#0B0E11]',
+        accent: '#FF8000',
+        tagline: 'SOBREVIVEU A TUDO. MENOS À PRÓPRIA MALUQUICE DE NUM PODER FICAR VELHA.',
+        svgIcon: `<img src="imgs/final-girl.png" alt="A FINAL GIRL" class="absolute inset-0 w-full h-full object-cover z-20">`
+      },
+      {
+        id: 'piquenique-cesio',
+        title: 'PIQUENIQUE PÓS-CÉSIO',
+        year: '2025',
+        director: 'Goiânia',
+        runtime: '118 min',
+        genre: 'Comédia Romântica / Folk Horror',
+        favorite: true,
+        synopsis: 'Tudo para ser uma cena de filme fofo no parque, até o plot twist radioativo de Goiânia entrar em cena. Mesmo assim, 5 estrelas.',
+        cast: ['Você', 'Eu', 'Goiânia', 'Figurantes Suspeitos'],
+        tags: ['#folk-horror', '#goiania', '#piquenique', '#plot-twist'],
+        review: 'Começa parecendo A24 romântico, vira terror indie em 15 minutos com os esquisitos de goiânia dançando com os bichos e o outro menino de 10 anos te olhando torto, e mesmo assim foi um dos melhores dias do ano. Quero sequência.',
+        posterStyle: 'from-[#0F3322] via-[#121D1A] to-[#0B0E11]',
+        accent: '#00E054',
+        tagline: 'UM ROMANCE COM LEVE RADIAÇÃO DE FUNDO.',
+        svgIcon: `<img src="imgs/picnic.png" alt="A FINAL GIRL" class="absolute inset-0 w-full h-full object-cover z-20">`
+      },
+      {
+        id: 'micro-galho',
+        title: 'O MISTÉRIO DOS MICRO-DETALHES',
+        year: '2025',
+        director: 'Câmera na Mão',
+        runtime: '240 min',
+        genre: 'Documentário / Road Movie',
+        favorite: true,
+        synopsis: 'Um épico de 4 horas sobre parar a caminhada no bosque ou em qualquer lugar que passa a cada dois passos para fotografar uma folhinha minúscula ou um prato de sobremesa em 17 ângulos diferentes.',
+        cast: ['Você', 'Eu (fingindo saber o horário)', 'Um Galhinho Minúsculo'],
+        tags: ['#fotografia', '#17-angulos', '#documentario'],
+        review: 'Fotografia impecável. O roteiro avança 3 metros por hora, mas a diretora de arte sabe exatamente o que está fazendo.',
+        posterStyle: 'from-[#172C3D] via-[#131B24] to-[#0B0E11]',
+        accent: '#40BCF4',
+        tagline: '17 ÂNGULOS. 1 FOLHINHA. ZERO PRESSA.',
+        svgIcon: `<img src="imgs/fotografa.png" alt="A FINAL GIRL" class="absolute inset-0 w-full h-full object-cover z-20">`
+      },
+      {
+        id: 'sem-rotulo',
+        title: 'O namoro torto',
+        year: '2026',
+        director: 'Nós Dois',
+        runtime: 'Em exibição',
+        genre: 'Drama / Comédia Caótica',
+        favorite: true,
+        synopsis: 'A franquia que ninguém sabe se acabou ou se renovou para mais uma temporada, mas que continua viciante toda vez que a gente se encontra.',
+        cast: ['Você', 'Eu (o idiota apaixonado)', 'A Distância (vilã)'],
+        tags: ['#sem-rotulo', '#franquia', '#00h01', '#viciante'],
+        review: 'Não dá pra explicar a sinopse pros amigos sem parecer maluco, mas a química do elenco principal carrega o filme inteiro nas costas.',
+        posterStyle: 'from-[#2D1A3B] via-[#171622] to-[#0B0E11]',
+        accent: '#D8E0E8',
+        tagline: 'SEM RÓTULO. SEM MANUAL. 5 ESTRELAS.',
+        svgIcon: `<img src="imgs/filme4.png" alt="A FINAL GIRL" class="absolute inset-0 w-full h-full object-cover z-20">`
+      },
+      {
+        id: 'banco-sushi',
+        title: 'SUSHI-LOKO',
+        year: '2025',
+        director: 'Sushi LOKO',
+        runtime: '88 min',
+        genre: 'Comédia / Ação',
+        favorite: false,
+        synopsis: 'Uma batalha épica entre uma caixa enorme de sushi que a gente pediu e o nosso estômago pequeno que num aguentou comer tudo nem depois de ter que esperar você tirar um milhão de fotos.',
+        cast: ['Você (com a câmera)', 'Eu (com fome)', 'Sushi'],
+        tags: ['#sushi', '#fome', '#sushiloko'],
+        review: 'Cenas de ação de tirar o fôlego na hora de subir no banco. Final feliz com comida boa.',
+        posterStyle: 'from-[#3B2112] via-[#1C1614] to-[#0B0E11]',
+        accent: '#FF8000',
+        tagline: 'UMA CAIXA GIGANTE DE SUSHI.',
+        svgIcon: `<img src="imgs/sushi.png" alt="A FINAL GIRL" class="absolute inset-0 w-full h-full object-cover z-20">`
+      },
+      {
+        id: 'cinema-antigo',
+        title: 'A VIAGEM DE PIRI',
+        year: '2025',
+        director: 'Sessão Retrô',
+        runtime: '104 min',
+        genre: 'Romance',
+        favorite: false,
+        synopsis: 'A cidade onde nasceu zezé di camargo e luciano e a nossa participação especial em cachoeiras e ruas de paralelipedos com chopp de vinho.',
+        cast: ['Você', 'Eu', 'A cidade do Zezé e Luciano'],
+        tags: ['#cinema', '#piri', '#romance'],
+        review: 'Ambientação 10/10. A cidade é velha, mas tem um ar romântico e a bianca de biquini faz tudo ficar melhor.',
+        posterStyle: 'from-[#1F242D] via-[#14181C] to-[#0B0E11]',
+        accent: '#40BCF4',
+        tagline: 'A PIPOCA É VELHA. A COMPANHIA É PERFEITA.',
+        svgIcon: `<img src="imgs/piri.png" alt="A FINAL GIRL" class="absolute inset-0 w-full h-full object-cover z-20">`
+      }
+    ];
+
+    const LISTS = {
+      'nao-velha': {
+        title: 'Motivos pelos quais você NÃO está ficando velha',
+        subtitle: 'Curadoria científica e irrefutável para encerrar a crise existencial.',
+        items: [
+          { num: '01', title: 'Você virou clássico cult', desc: 'Clássicos não envelhecem, eles só ficam mais respeitados e mais absurdos com o tempo.' },
+          { num: '02', title: 'Sinais de velhice encontrados: 0', desc: 'Auditoria completa feita por quem fica te olhando igual idiota toda vez que a gente se vê.' },
+          { num: '03', title: 'Upgrade de nível', desc: 'Cada ano você fica mais inteligente, mais segura e com o humor ácido mais afiado.' },
+          { num: '04', title: 'Efeito vinho', desc: 'Fato já documentado em críticas anteriores: cada temporada supera a anterior.' },
+          { num: '05', title: 'Poder de estrago intacto', desc: 'Continua bagunçando minha cabeça inteira com um áudio de 3 segundos.' }
+        ]
+      },
+      'watchlist': {
+        title: 'Watchlist: Próximos Capítulos',
+        subtitle: 'Coisas que ainda precisamos riscar do calendário juntos.',
+        items: [
+          { num: '01', title: 'Museus pendentes', desc: 'Andar de mão dada fingindo que entendemos tudo sobre arte contemporânea.' },
+          { num: '02', title: 'Maratona de slasher duvidoso', desc: 'Você comendo pipoca, falando "delícia" nas cenas gore e eu fingindo que não tomei susto.' },
+          { num: '03', title: 'Mais um jantar de sushi', desc: 'Preferencialmente com um banco de altura compatível com seres humanos normais.' },
+          { num: '04', title: 'Próxima viagem sem pressa', desc: 'Para você tirar 400 fotos de folhinhas e galhos em paz.' },
+          { num: '05', title: 'Não fazer absolutamente nada', desc: 'Só você deitada no meu braço enquanto o resto do mundo que se exploda.' }
+        ]
+      }
+    };
+
+    const DIARY_ENTRIES = [
+      { month: 'HOJE', day: '00:01', filmId: 'final-girl', customTitle: 'Feliz Aniversário (00:01)', isLog: true, rating: '★★★★★', liked: true, rewatch: false },
+      { month: 'SET', day: '29', filmId: 'sem-rotulo', rating: '★★★★★', liked: true, rewatch: true },
+      { month: 'AGO', day: '14', filmId: 'piquenique-cesio', rating: '★★★★★', liked: true, rewatch: false },
+      { month: 'JUL', day: '03', filmId: 'micro-galho', rating: '★★★★★', liked: true, rewatch: true },
+      { month: 'JUN', day: '12', filmId: 'cinema-antigo', rating: '★★★★★', liked: true, rewatch: false },
+      { month: 'MAI', day: '21', filmId: 'banco-sushi', rating: '★★★★★', liked: true, rewatch: false }
+    ];
+
+    // User interactive state per film
+    const filmState = {};
+    FILMS.forEach(f => {
+      filmState[f.id] = { watched: true, liked: true, watchlist: false };
+    });
+
+    // -------------------- RENDERING --------------------
+    function createPosterCard(film) {
+      return `
+        <div onclick="openFilmModal('${film.id}')" class="lb-poster group flex flex-col justify-between p-3.5 bg-gradient-to-b ${film.posterStyle} film-grain">
+          <div class="flex items-center justify-between text-[9px] uppercase tracking-widest text-lb-meta/90 font-semibold">
+            <span>${film.year}</span>
+            <span style="color:${film.accent}">★ 5.0</span>
+          </div>
+          <div class="flex-1 flex items-center justify-center my-2 group-hover:scale-105 transition-transform duration-300">
+            ${film.svgIcon}
+          </div>
+          <div>
+            <div class="text-[8px] uppercase tracking-widest text-lb-meta/80 mb-1 line-clamp-1">${film.tagline}</div>
+            <h3 class="font-serif font-bold text-white text-sm sm:text-base leading-tight tracking-tight">${film.title}</h3>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderGrids() {
+      const favGrid = document.getElementById('favorites-grid');
+      const filmGrid = document.getElementById('filmography-grid');
+      favGrid.innerHTML = FILMS.filter(f => f.favorite).map(createPosterCard).join('');
+      filmGrid.innerHTML = FILMS.map(createPosterCard).join('');
+    }
+
+    function renderListsTab() {
+      const container = document.getElementById('lists-full-view');
+      container.innerHTML = Object.entries(LISTS).map(([key, list]) => `
+        <div class="bg-lb-card/70 border border-lb-border rounded-md p-5 flex flex-col justify-between">
+          <div>
+            <h3 class="font-serif text-xl font-bold text-white">${list.title}</h3>
+            <p class="text-xs text-lb-meta mt-1 mb-4">${list.subtitle}</p>
+            <ul class="space-y-3">
+              ${list.items.map(item => `
+                <li class="flex gap-3 text-sm border-t border-lb-border/60 pt-2.5">
+                  <span class="font-mono text-xs text-lb-green font-bold mt-0.5">${item.num}</span>
+                  <div>
+                    <div class="font-semibold text-white">${item.title}</div>
+                    <div class="text-xs text-lb-meta mt-0.5">${item.desc}</div>
+                  </div>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderDiaryTab() {
+      const tbody = document.getElementById('diary-table-body');
+      tbody.innerHTML = DIARY_ENTRIES.map(entry => {
+        const film = FILMS.find(f => f.id === entry.filmId);
+        const title = entry.customTitle || film.title;
+        const clickAction = entry.isLog ? `openLogModal()` : `openFilmModal('${film.id}')`;
+        return `
+          <tr class="hover:bg-lb-elevated/40 transition-colors">
+            <td class="py-3 px-4 whitespace-nowrap">
+              <div class="inline-flex flex-col items-center justify-center w-11 py-1 rounded bg-lb-elevated border border-lb-divider/60">
+                <span class="text-[9px] font-bold text-lb-muted uppercase">${entry.month}</span>
+                <span class="text-xs font-bold text-white">${entry.day}</span>
+              </div>
+            </td>
+            <td class="py-3 px-4">
+              <button onclick="${clickAction}" class="font-serif font-bold text-white hover:text-lb-blue text-left transition-colors">
+                ${title}
+              </button>
+              <div class="text-[11px] text-lb-muted">${film.genre}</div>
+            </td>
+            <td class="py-3 px-4 text-lb-green tracking-tighter whitespace-nowrap">${entry.rating}</td>
+            <td class="py-3 px-4 text-center text-lb-orange">${entry.liked ? '♥' : '—'}</td>
+            <td class="py-3 px-4 text-center text-lb-blue text-xs">${entry.rewatch ? '↻' : '—'}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // -------------------- TABS --------------------
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabName}`);
+      if (target) target.classList.remove('hidden');
+
+      // Desktop nav state
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+
+      // Mobile nav state
+      document.querySelectorAll('[data-tab-mobile]').forEach(btn => {
+        const isActive = btn.dataset.tabMobile === tabName;
+        btn.classList.toggle('text-lb-green', isActive);
+        btn.classList.toggle('text-lb-meta', !isActive);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // -------------------- MODALS --------------------
+    function openFilmModal(filmId) {
+      const film = FILMS.find(f => f.id === filmId);
+      if (!film) return;
+      const st = filmState[filmId];
+
+      const body = document.getElementById('film-modal-body');
+      body.innerHTML = `
+        <div class="flex flex-col sm:flex-row gap-6">
+          <div class="w-40 sm:w-44 shrink-0 mx-auto sm:mx-0">
+            <div class="lb-poster pointer-events-none flex flex-col justify-between p-4 bg-gradient-to-b ${film.posterStyle} film-grain">
+              <div class="flex justify-between text-[9px] uppercase tracking-widest text-lb-meta font-semibold">
+                <span>${film.year}</span>
+                <span style="color:${film.accent}">★ 5.0</span>
+              </div>
+              <div class="flex-1 flex items-center justify-center my-2">${film.svgIcon}</div>
+              <div class="font-serif font-bold text-white text-base leading-tight">${film.title}</div>
+            </div>
+
+            <!-- Interactive Letterboxd Action Bar -->
+            <div class="mt-3 grid grid-cols-3 gap-1.5 bg-lb-bg p-1.5 rounded border border-lb-border text-center">
+              <button onclick="toggleFilmAction('${film.id}', 'watched')" class="py-1.5 rounded text-xs font-semibold transition-colors ${st.watched ? 'text-lb-green bg-lb-green/10' : 'text-lb-muted hover:text-white'}" title="Assistido">
+                👁<div class="text-[9px] mt-0.5">Visto</div>
+              </button>
+              <button onclick="toggleFilmAction('${film.id}', 'liked')" class="py-1.5 rounded text-xs font-semibold transition-colors ${st.liked ? 'text-lb-orange bg-lb-orange/10' : 'text-lb-muted hover:text-white'}" title="Curtir">
+                ♥<div class="text-[9px] mt-0.5">Like</div>
+              </button>
+              <button onclick="toggleFilmAction('${film.id}', 'watchlist')" class="py-1.5 rounded text-xs font-semibold transition-colors ${st.watchlist ? 'text-lb-blue bg-lb-blue/10' : 'text-lb-muted hover:text-white'}" title="Watchlist">
+                ◷<div class="text-[9px] mt-0.5">Lista</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex-1 space-y-4">
+            <div>
+              <div class="flex flex-wrap items-baseline gap-2">
+                <h2 class="font-serif text-2xl font-bold text-white">${film.title}</h2>
+                <span class="text-sm text-lb-muted">${film.year}</span>
+              </div>
+              <div class="text-xs text-lb-meta mt-1">
+                Dirigido por <span class="text-white font-medium">${film.director}</span> • ${film.runtime} • ${film.genre}
+              </div>
+            </div>
+
+            <p class="text-sm text-lb-text leading-relaxed">${film.synopsis}</p>
+
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-lb-muted mb-1.5">Elenco</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${film.cast.map(c => `<span class="text-xs px-2 py-0.5 rounded bg-lb-elevated text-lb-text border border-lb-border">${c}</span>`).join('')}
+              </div>
+            </div>
+
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-lb-muted mb-1.5">Tags</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${film.tags.map(t => `<span class="text-[11px] px-2 py-0.5 rounded bg-lb-bg text-lb-meta border border-lb-border">${t}</span>`).join('')}
+              </div>
+            </div>
+
+            <div class="bg-lb-bg/80 border border-lb-border rounded-md p-3.5">
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <span class="font-bold text-white">Crítica oficial</span>
+                <span class="text-lb-green">★★★★★ <span class="text-lb-orange">♥</span></span>
+              </div>
+              <p class="text-xs sm:text-sm text-lb-text italic leading-relaxed">"${film.review}"</p>
+            </div>
+          </div>
+        </div>
+      `;
+
+      showModal('film-modal');
+    }
+
+    function toggleFilmAction(filmId, key) {
+      filmState[filmId][key] = !filmState[filmId][key];
+      openFilmModal(filmId);
+    }
+
+    function openListModal(listKey) {
+      const list = LISTS[listKey];
+      if (!list) return;
+      const body = document.getElementById('list-modal-body');
+      body.innerHTML = `
+        <div class="space-y-4">
+          <div class="pr-8">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-lb-blue">Lista Curada</span>
+            <h2 class="font-serif text-2xl font-bold text-white mt-0.5">${list.title}</h2>
+            <p class="text-xs text-lb-meta mt-1">${list.subtitle}</p>
+          </div>
+          <div class="divide-y divide-lb-border/70">
+            ${list.items.map(item => `
+              <div class="py-3 flex gap-3.5">
+                <span class="font-mono text-xs font-bold text-lb-green bg-lb-bg border border-lb-border w-7 h-7 rounded flex items-center justify-center shrink-0">${item.num}</span>
+                <div>
+                  <div class="font-semibold text-white text-sm">${item.title}</div>
+                  <div class="text-xs text-lb-meta mt-0.5 leading-relaxed">${item.desc}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      showModal('list-modal');
+    }
+
+    function openLogModal() {
+      showModal('log-modal');
+    }
+
+    function showModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Close modals on backdrop click or Escape key
+    ['film-modal', 'list-modal', 'log-modal'].forEach(id => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) closeModal(id);
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        ['film-modal', 'list-modal', 'log-modal'].forEach(closeModal);
+      }
+    });
+
+    // -------------------- INTERACTIONS --------------------
+    function toggleReviewLike(btn) {
+      const isLiked = btn.dataset.liked === 'true';
+      let count = parseInt(btn.dataset.count, 10);
+      const heart = btn.querySelector('.heart-icon');
+      const label = btn.querySelector('.like-label');
+      const countEl = btn.querySelector('.like-count');
+
+      if (isLiked) {
+        count -= 1;
+        btn.dataset.liked = 'false';
+        heart.classList.remove('text-lb-orange');
+        heart.classList.add('text-lb-muted');
+        label.textContent = 'Curtir';
+      } else {
+        count += 1;
+        btn.dataset.liked = 'true';
+        heart.classList.add('text-lb-orange');
+        heart.classList.remove('text-lb-muted');
+        label.textContent = 'Curtido';
+      }
+      btn.dataset.count = count;
+      countEl.textContent = `(${count})`;
+    }
+
+    function confirmBirthdayLog(event) {
+      const btn = document.getElementById('confirm-log-btn');
+      const badge = document.getElementById('log-status-badge');
+
+      badge.textContent = 'Assistido & Curtido ♥';
+      badge.className = 'text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-lb-green/15 text-lb-green border border-lb-green/40';
+
+      btn.textContent = 'Assistido & Curtido ♥';
+      btn.classList.remove('bg-lb-green', 'hover:bg-lb-greenHover', 'text-[#0B120D]');
+      btn.classList.add('bg-lb-elevated', 'text-lb-green', 'border', 'border-lb-green/40');
+
+      // Subtle, tasteful dark-mode celebration (green stars & orange hearts)
+      const rect = btn.getBoundingClientRect();
+      const originX = rect.left + rect.width / 2;
+      const originY = rect.top;
+
+      const symbols = ['★', '♥', '★', '♥', '★'];
+      for (let i = 0; i < 16; i++) {
+        const p = document.createElement('span');
+        const sym = symbols[i % symbols.length];
+        p.textContent = sym;
+        p.className = 'lb-particle text-lg font-bold';
+        p.style.color = sym === '★' ? '#00E054' : '#FF8000';
+        p.style.left = `${originX + (Math.random() - 0.5) * 220}px`;
+        p.style.top = `${originY + (Math.random() - 0.5) * 40}px`;
+        p.style.animationDelay = `${Math.random() * 0.35}s`;
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 2200);
+      }
+    }
+
+    // -------------------- INIT --------------------
+    renderGrids();
+    renderListsTab();
+    renderDiaryTab();
+  </script>
+</body>
+</html>
